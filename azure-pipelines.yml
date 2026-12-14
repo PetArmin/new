@@ -17,15 +17,12 @@ steps:
   displayName: 'Install Python dependencies'
 
 - script: |
-    ALLURE_VERSION=$(curl -s https://github.com | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
-    wget https://github.com{ALLURE_VERSION}/allure-${ALLURE_VERSION}.tgz
-    tar -zxvf allure-${ALLURE_VERSION}.tgz -C /opt/
-    sudo ln -s /opt/allure-${ALLURE_VERSION}/bin/allure /usr/bin/allure
+    sudo npm install -g allure-commandline --save-dev
   displayName: 'Install Allure CLI'
 
 - script: |
     cd Homework_38
-    pytest -v --alluredir=allure-results
+    python -m pytest -v --alluredir=allure-results
   displayName: 'Run PyTest with Allure'
   continueOnError: true
 
