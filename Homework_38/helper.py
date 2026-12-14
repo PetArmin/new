@@ -1,49 +1,62 @@
-import logging
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+import logging
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)-8s | %(name)s | %(message)s",
-    datefmt="%Y-%m-%d %H:%M:%S",
-    handlers=[
-        logging.FileHandler("test_execution.log", mode="a", encoding="utf-8"),
-        logging.StreamHandler()
-    ]
-)
 
 class Helper:
-    def __init__(self, driver):
+    def __init__(self, driver, wait_time=5):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 10)
-        self.logger = logging.getLogger(self.__class__.__name__)
+        self.wait_time = wait_time
 
-    def open_url(self, url):
-        self.logger.info(f"Opening URL: {url}")
-        self.driver.get(url)
+    def open_new_page(self, url):
+        try:
+            self.driver.get(url)
+            self.driver.maximize_window()
+        except Exception:
+            logging.error(f"Could not open {url}")
 
-    def find_element(self, locator):
-        self.logger.debug(f"Finding element: {locator}")
-        return self.wait.until(EC.visibility_of_element_located(locator))
+    def find_element(self, loc):
+        """
+        loc format: ((By.ID, "value"), "element name")
+        """
+        try:
+            elem = WebDriverWait(self.driver, self.wait_time).until(
+                EC.visibility_of_element_located(loc[0])
+            )
+            logging.info(f"{loc[1]} is found")
+            return elem
+        except Exception as e:
+            logging.error(f"{loc[1]} is not found: {e}")
 
-    def click(self, locator):
-        self.logger.info(f"Clicking element: {locator}")
-        element = self.wait.until(EC.element_to_be_clickable(locator))
-        element.click()
+    def find_elements(self, loc):
+        try:
+            elements = WebDriverWait(self.driver, self.wait_time).until(
+                EC.visibility_of_all_elements_located(loc[0])
+            )
+            return elements
+        except Exception as e:
+            logging.error(f"{loc[1]} are not found: {e}")
 
-    def write_text(self, locator, text):
-        self.logger.info(f"Typing text '{text}' into {locator}")
-        element = self.find_element(locator)
-        element.clear()
-        element.send_keys(text)
+    def find_element_and_click(self, loc):
+        try:
+            elem = WebDriverWait(self.driver, self.wait_time).until(
+                EC.element_to_be_clickable(loc[0])
+            )
+            elem.click()
+        except Exception as e:
+            logging.error(f"{loc[1]} is not clickable: {e}")
 
-    def get_input_value(self, locator):
-        element = self.find_element(locator)
-        value = element.get_attribute("value")
-        self.logger.info(f"Current value inside search input: '{value}'")
-        return value
+    def find_element_send_keys(self, loc, text):
+        try:
+            elem = WebDriverWait(self.driver, self.wait_time).until(
+                EC.visibility_of_element_located(loc[0])
+            )
+            elem.send_keys(text)
+        except Exception as e:
+            logging.error(f"{loc[1]} is not found: {e}")
 
-    def get_title(self):
-        title = self.driver.title
-        self.logger.info(f"Current page title: '{title}'")
-        return title
+    def driver_close(self):
+        try:
+            self.driver.close()
+        except Exception as e:
+            logging.error(f"Could not close driver: {e}")

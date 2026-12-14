@@ -1,0 +1,33 @@
+2026-12-11 18:02:08,194 - INFO - test_verify_existing_search IS STARTED
+2026-12-11 18:02:08,318 - INFO - search_field is found
+2026-12-11 18:02:20,062 - INFO - 10 links are found
+2026-12-11 18:02:20,062 - INFO - PASS: test_verify_existing_search
+2026-12-11 18:02:25,123 - INFO - test_verify_non_existing_search IS STARTED
+2026-12-11 18:02:25,188 - INFO - search_field is found
+2026-12-11 18:02:30,368 - ERROR - result_links are not found: Message: 
+
+2026-12-11 18:02:30,368 - INFO - 0 links are found
+2026-12-11 18:02:35,541 - ERROR - result_links is not found: Message: 
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff6e6c22c85]
+	(No symbol) [0x7ff6e6b24b20]
+	(No symbol) [0x7ff6e6994313]
+	(No symbol) [0x7ff6e719fb11]
+	(No symbol) [0x7ff6e719fd6c]
+	(No symbol) [0x7ff6e71ce117]
+	(No symbol) [0x7ff6e69c8551]
+	(No symbol) [0x7ff6e69ad3f1]
+	(No symbol) [0x7ff6e69ae723]
+	(No symbol) [0x7ff6e7086cdf]
+	(No symbol) [0x7ff6e70a83b8]
+	(No symbol) [0x7ff6e709ca88]
+	(No symbol) [0x7ff6e6d4aede]
+	(No symbol) [0x7ff6e6b34003]
+	(No symbol) [0x7ff6e6b2ebd4]
+	(No symbol) [0x7ff6e6b2ed64]
+	(No symbol) [0x7ff6e6b1796c]
+	(No symbol) [0x7ffe28a1dda7]
+	(No symbol) [0x7ffe2a9d9c5c]
+
+2026-12-11 18:02:35,543 - INFO - 'No results found' message displayed: False

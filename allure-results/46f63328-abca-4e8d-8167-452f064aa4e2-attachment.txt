@@ -1,0 +1,1 @@
+[32mINFO    [0m root:test_negative.py:7 test_verify_non_existing_search IS STARTED

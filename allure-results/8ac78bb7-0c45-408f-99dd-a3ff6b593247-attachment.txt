@@ -1,0 +1,1 @@
+[32mINFO    [0m root:test_positive.py:7 test_verify_existing_search IS STARTED
