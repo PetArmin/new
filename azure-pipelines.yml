@@ -1,5 +1,5 @@
 trigger:
-- Armine-Petrosyan
+- main
 
 pool:
   vmImage: 'ubuntu-latest'
