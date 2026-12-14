@@ -17,23 +17,14 @@ steps:
   displayName: 'Install Python dependencies'
 
 - script: |
-    sudo npm install -g allure-commandline --save-dev
-  displayName: 'Install Allure CLI'
-
-- script: |
     cd Homework_38
     python -m pytest -v --alluredir=allure-results
   displayName: 'Run PyTest with Allure'
   continueOnError: true
 
-- script: |
-    cd Homework_38
-    allure generate allure-results -o allure-report --clean
-  displayName: 'Generate Allure HTML Report'
-
-- task: PublishPipelineArtifact@1
+- task: PublishAllureReport@1
   inputs:
-    targetPath: 'Homework_38/allure-report'
-    artifact: 'AllureReport'
-    publishLocation: 'pipeline'
-  displayName: 'Publish Allure Report Artifact'
+    allureVersion: '2.30.0'
+    testResultsDir: 'Homework_38/allure-results'
+  displayName: 'Publish Allure Report'
+  condition: always()
