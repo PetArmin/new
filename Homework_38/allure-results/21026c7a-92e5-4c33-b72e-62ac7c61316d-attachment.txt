@@ -1,0 +1,3 @@
+[32mINFO    [0m root:test_negative.py:7 test_verify_non_existing_search IS STARTED
+[32mINFO    [0m root:helper.py:26 search_field is found
+[32mINFO    [0m root:resault.py:17 10 links are found

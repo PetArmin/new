@@ -1,0 +1,1 @@
+{"uuid": "48a11439-4f47-4134-a77e-2e2eeef38083", "children": ["acd30475-1e5d-4472-87af-cc6576a38c56", "edf05d3b-d08c-49d5-8f7b-45ecc7af20de"], "befores": [{"name": "configure_logging", "status": "passed", "start": 1797174119587, "stop": 1797174119588}], "afters": [{"name": "configure_logging::<lambda>", "start": 1797174148586}], "start": 1797174119587, "stop": 1797174148586}

@@ -1,0 +1,5 @@
+[32mINFO    [0m root:test_positive.py:7 test_verify_existing_search IS STARTED
+[32mINFO    [0m root:helper.py:26 search_field is found
+[1m[31mERROR   [0m root:helper.py:38 result_links are not found: Message: 
+
+[32mINFO    [0m root:resault.py:17 0 links are found

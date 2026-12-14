@@ -1,0 +1,7 @@
+2026-12-13 19:10:36,273 - INFO - test_verify_non_existing_search IS STARTED
+2026-12-13 19:10:36,389 - INFO - search_field is found
+2026-12-13 19:10:39,073 - INFO - 10 links are found
+2026-12-13 19:10:44,466 - INFO - test_verify_existing_search IS STARTED
+2026-12-13 19:10:44,548 - INFO - search_field is found
+2026-12-13 19:10:47,056 - INFO - 10 links are found
+2026-12-13 19:10:47,057 - INFO - PASS: test_verify_existing_search

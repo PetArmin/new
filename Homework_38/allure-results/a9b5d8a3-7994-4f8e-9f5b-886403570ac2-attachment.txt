@@ -1,0 +1,29 @@
+[32mINFO    [0m root:test_negative.py:7 test_verify_non_existing_search IS STARTED
+[32mINFO    [0m root:helper.py:26 search_field is found
+[1m[31mERROR   [0m root:helper.py:38 result_links are not found: Message: 
+
+[32mINFO    [0m root:resault.py:17 0 links are found
+[1m[31mERROR   [0m root:helper.py:29 result_links is not found: Message: 
+Stacktrace:
+Symbols not available. Dumping unresolved backtrace:
+	(No symbol) [0x7ff6dc5c2c85]
+	(No symbol) [0x7ff6dc4c4b20]
+	(No symbol) [0x7ff6dc334313]
+	(No symbol) [0x7ff6dcb3fb11]
+	(No symbol) [0x7ff6dcb3fd6c]
+	(No symbol) [0x7ff6dcb6e117]
+	(No symbol) [0x7ff6dc368551]
+	(No symbol) [0x7ff6dc34d3f1]
+	(No symbol) [0x7ff6dc34e723]
+	(No symbol) [0x7ff6dca26cdf]
+	(No symbol) [0x7ff6dca483b8]
+	(No symbol) [0x7ff6dca3ca88]
+	(No symbol) [0x7ff6dc6eaede]
+	(No symbol) [0x7ff6dc4d4003]
+	(No symbol) [0x7ff6dc4cebd4]
+	(No symbol) [0x7ff6dc4ced64]
+	(No symbol) [0x7ff6dc4b796c]
+	(No symbol) [0x7ffe28a1dda7]
+	(No symbol) [0x7ffe2a9d9c5c]
+
+[32mINFO    [0m root:resault.py:23 'No results found' message displayed: False

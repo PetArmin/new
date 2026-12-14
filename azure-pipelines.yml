@@ -1,0 +1,41 @@
+trigger:
+- Armine-Petrosyan
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.11'
+  displayName: 'Use Python 3.11'
+
+- script: |
+    cd Homework_38
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+  displayName: 'Install Python dependencies'
+
+- script: |
+    wget https://github.com
+    tar -zxvf allure-2.30.0.tgz -C /opt/
+    sudo ln -s /opt/allure-2.30.0/bin/allure /usr/bin/allure
+  displayName: 'Install Allure CLI'
+
+- script: |
+    cd Homework_38
+    pytest -v --alluredir=allure-results
+  displayName: 'Run PyTest with Allure'
+  continueOnError: true
+
+- script: |
+    cd Homework_38
+    allure generate allure-results -o allure-report --clean
+  displayName: 'Generate Allure HTML Report'
+
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: 'Homework_38/allure-report'
+    artifact: 'AllureReport'
+    publishLocation: 'pipeline'
+  displayName: 'Publish Allure Report Artifact'
