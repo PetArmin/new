@@ -1,12 +1,31 @@
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 import logging
-
+import os
+import allure
+from datetime import datetime
 
 class Helper:
-    def __init__(self, driver, wait_time=5):
+    def __init__(self, driver):
         self.driver = driver
-        self.wait_time = wait_time
+        self.wait_time = 10
+        self.wait = WebDriverWait(driver, 10)
+
+    def take_screenshot(self, name="screenshot"):
+        """Saves the screenshot to a folder and attaches it to the Allure report."""
+        os.makedirs("screenshots", exist_ok=True)
+        timestamp = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        file_path = f"screenshots/{name}_{timestamp}.png"
+        
+        self.driver.save_screenshot(file_path)
+        logging.info(f"Screenshot saved: {file_path}")
+        
+        allure.attach(
+            self.driver.get_screenshot_as_png(),
+            name=f"{name}_{timestamp}",
+            attachment_type=allure.attachment_type.PNG
+        )
+
 
     def open_new_page(self, url):
         try:
